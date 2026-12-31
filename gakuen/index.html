@@ -48,7 +48,7 @@ main{padding-bottom:40px;display:grid;grid-template-columns:repeat(auto-fill,min
 </style>
 <header><div class="in"><h1 id="ttl"></h1><p>칸 클릭 시 ♡ 위시, 아래 버튼으로 보유·보구 레벨 표시 · 기록은 이 기기 브라우저에만 저장</p><nav><a href="../">← 메인 페이지</a><a href="../gacha-hub/">확챠표 모음</a></nav></div></header>
 <div class="bar in">
-<select id="flt"><option value="all">전체</option><option value="wish">위시 있는 확챠</option><option value="own">보유 있는 확챠</option><option value="none">아무 표시 없는 확챠</option></select>
+<select id="flt"><option value="all">전체</option><option value="wish">위시 있는 확챠</option><option value="own">보유 있는 확챠</option><option value="no">미보유 있는 확챠</option><option value="none">아무 표시 없는 확챠</option></select>
 <button id="png">이미지로 저장</button><button id="chd">칼데아 앱에서 가져오기</button><button id="rst">표시 초기화</button><span class="cnt" id="cnt"></span>
 </div>
 <p id="iab" hidden="" style="margin:0 auto 12px;width:calc(100% - 32px);max-width:1168px;background:#ffe08a;color:#3a2a00;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.5"></p>
@@ -69,7 +69,7 @@ function render(){
  D.rows.forEach(r=>{
   const hw=r.s.some(s=>st(s).w),ho=r.s.some(s=>st(s).lv>0);
   r.s.forEach(s=>{tot++;if(st(s).w)w++;if(st(s).lv>0)o++});
-  if(f==="wish"&&!hw||f==="own"&&!ho||f==="none"&&(hw||ho))return;
+  if(f==="wish"&&!hw||f==="own"&&!ho||f==="no"&&r.s.every(s=>st(s).lv>0)||f==="none"&&(hw||ho))return;
   const el=mk("div","row"+(hw?" hw":"")),lab=mk("div","lab",r.l);
   lab.appendChild(mk("small","","보유 "+r.s.filter(s=>st(s).lv>0).length+"/"+r.s.length));
   const sl=mk("div","slots");
@@ -83,6 +83,7 @@ function render(){
    const g2=mk("div","tg"),wb=mk("button","w"+(m.w?" on":""),m.w?"♥ 위시":"♡ 위시");wb.onclick=()=>{m.w=!m.w;save();render()};g2.appendChild(wb);
    wr.append(b,g,g2);sl.appendChild(wr)});
   el.append(lab,sl);list.appendChild(el)});
+ if(!list.children.length){const e=mk("p","","해당하는 확챠 없음");e.style.cssText="grid-column:1/-1;margin:24px 0;text-align:center;color:var(--sub);font-size:15px";list.appendChild(e)}
  document.getElementById("cnt").textContent="위시 "+w+" · 보유 "+o+" / "+tot}
 flt.onchange=render;
 function ask(m){return new Promise(res=>{const o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px";const p=document.createElement("div");p.style.cssText="background:var(--card);color:var(--tx);border-radius:14px;padding:18px;width:min(320px,100%);text-align:center";const t=mk("p","",m);t.style.cssText="margin:0 0 14px;font-size:15px;white-space:pre-wrap";const r=document.createElement("div");r.style.cssText="display:flex;gap:8px;justify-content:center";const n=mk("button","","취소"),y=mk("button","","확인");[n,y].forEach(q=>q.style.cssText="font:inherit;font-size:15px;padding:10px 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);min-height:44px");y.style.background="var(--ac)";y.style.color="#fff";const d=v=>{o.remove();res(v)};n.onclick=()=>d(false);y.onclick=()=>d(true);r.append(n,y);p.append(t,r);o.appendChild(p);document.body.appendChild(o)})}
