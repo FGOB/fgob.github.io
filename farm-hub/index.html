@@ -37,4 +37,5 @@ document.getElementById('m').innerHTML=EV.slice().reverse().map(e=>{
  const st=stat(e);
  const h=`<img alt="${e.title} 배너" src="${e.img}"><div class="tx"><b>${e.title}</b><p>${e.start.slice(0,4)}년 ${md(e.start)} ~ ${md(e.end)} <span class="st" style="display:inline-block;white-space:nowrap">${st}</span></p><p>${e.desc}</p>${e.url?'':'<p class="st">표 공개 준비 중</p>'}</div>`;
  return e.url?`<a class="card" href="${e.url}" target="_blank" rel="noopener">${h}</a>`:`<div class="card">${h}</div>`}).join('');
-}</script></body></html>
+}</script><script data-goatcounter="https://fgob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>

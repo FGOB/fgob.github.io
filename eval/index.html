@@ -51,4 +51,5 @@ footer{padding-block:44px calc(36px + env(safe-area-inset-bottom,0px));color:var
 <footer class="in"><p>작성 시점의 한국 서버 기준 · 강화 퀘스트 실장 후 평가가 달라질 수 있음</p><p>팬 제작 페이지 · 게임 이미지 저작권은 각 권리자에게 있음</p></footer>
 <dialog id="zoom" aria-label="이미지 크게 보기"><img alt=""><button>닫기</button></dialog>
 <script>{const d=document.getElementById('zoom');document.addEventListener('click',e=>{const b=e.target.closest('figure button');if(b){const i=b.querySelector('img'),j=d.querySelector('img');j.src=i.src;j.alt=i.alt;d.showModal()}else if(e.target===d||e.target.closest('dialog button'))d.close()})}{const b=[...document.querySelectorAll('nav button')],go=c=>{b.forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));document.querySelectorAll('main section').forEach(s=>s.hidden=!!c&&s.id!==c)};b.forEach(x=>x.onclick=()=>{go(x.dataset.c);scrollTo(0,Math.min(scrollY,document.querySelector('nav').offsetTop))});const h=()=>{const c=location.hash.slice(1);if(b.some(x=>x.dataset.c===c))go(c)};addEventListener('hashchange',h);h()}</script>
+<script data-goatcounter="https://fgob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>

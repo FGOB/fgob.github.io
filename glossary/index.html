@@ -63,4 +63,5 @@ $('cs').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=+b.datas
 $('q').oninput=()=>{const s=$('cs').scrollLeft;if($('q').value)cat=0;draw();$('cs').scrollLeft=s;up();try{window.claude?.hot?.snapshot(()=>({q:$('q').value,cat}))}catch{}};
 const start=d=>{if(d?.q)$('q').value=d.q;if(d?.cat)cat=d.cat;draw()};
 draw();window.claude?.hot?.ready?.(d=>{if(d?.q||d?.cat)start(d)});
-}</script></body></html>
+}</script><script data-goatcounter="https://fgob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
