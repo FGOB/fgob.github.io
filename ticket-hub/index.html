@@ -80,5 +80,6 @@ GA.length=0;
 const row=x=>`<a class="row" href="${x.url}" target="_blank" rel="noopener"><span class="when">${x.when}</span><span class="t">${x.title}${x.tag?` <span class="tag">${x.tag}</span>`:''}</span><span class="f">${(IMG[x.k]||[]).slice(0,5).map(s=>`<img alt="" src="${s}">`).join('')}</span></a>`;
 const sec=(t,l,c)=>l.length?`<h2>${t}</h2><div class="${c||''}">${l.map(row).join('')}</div>`:'';
 document.getElementById('m').innerHTML=sec('확정 가챠',GA.filter(live))+sec('선택권',SE.filter(live))+sec('지난 목록',[...GA,...SE].filter(x=>!live(x)).reverse(),'old');
-}</script><script data-goatcounter="https://fgob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+}</script><script data-sametab>addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a||!/^http/.test(a.protocol)||a.hasAttribute("download"))return;if(a.origin===location.origin)a.removeAttribute("target");else{a.target="_blank";a.rel="noopener"}},true)</script>
+<script data-goatcounter="https://fgob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>

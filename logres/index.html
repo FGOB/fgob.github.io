@@ -221,6 +221,7 @@ render();
 mainIn();addEventListener("hashchange",mainIn)}
 }
 </script>
+<script data-sametab>addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a||!/^http/.test(a.protocol)||a.hasAttribute("download"))return;if(a.origin===location.origin)a.removeAttribute("target");else{a.target="_blank";a.rel="noopener"}},true)</script>
 <script data-goatcounter="https://fgob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

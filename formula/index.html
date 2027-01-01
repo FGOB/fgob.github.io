@@ -493,5 +493,6 @@ pick(D.s.find(s=>s[0]===2));stat(D.s.find(s=>s[0]===2));show('dmg');binit();tini
 const viaHash=()=>{const k=location.hash.slice(1);if(TB.some(x=>x[0]===k))show(k);else if(k.startsWith('bond-')&&SB.some(x=>x[0]===k.slice(5))){show('bond');subShow(k.slice(5))}};viaHash();addEventListener('hashchange',viaHash);
 const start=d=>{try{if(!d?.v)return;const q=D.s.find(s=>s[0]===d.sno);if(q)stPick(q);const at=i=>d.v[IDS.indexOf(i)];if(!d.no){$('mc').value=at('mc');$('ma').value=at('ma')}const s=d.no?D.s.find(s=>s[0]===d.no):own();if(s)pick(s);kind=d.kind;d.v.forEach((x,i)=>{const e=$(IDS[i]);if(e)e.type==='checkbox'?e.checked=x:e.value=x});const r=$('rate').value,z=$('special').value;fillTd();set('rate',r);set('special',z);run();show(d.tab)}catch{}try{brest(d?.bd);trest(d?.tm)}catch{}};
 window.claude?.hot?.ready?.(start);
-}</script><script data-goatcounter="https://fgob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+}</script><script data-sametab>addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a||!/^http/.test(a.protocol)||a.hasAttribute("download"))return;if(a.origin===location.origin)a.removeAttribute("target");else{a.target="_blank";a.rel="noopener"}},true)</script>
+<script data-goatcounter="https://fgob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
