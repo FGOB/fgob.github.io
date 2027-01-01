@@ -79,7 +79,7 @@ body.dragmode{user-select:none;cursor:grabbing}
 .slot.sep .sx{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;border:0;background:#555;color:#fff;font-size:12px;line-height:20px;padding:0}
 .seg{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;max-width:100%}
 .slot.sep.eol .sbar{opacity:.2}
-body.view-page .slot.sep.eol{visibility:hidden}
+body.view-page .slot.sep.eol{visibility:hidden;width:100%;height:0;min-height:0;overflow:hidden}
 .dwrap{display:flex;align-items:center;gap:2px;font-weight:700;color:var(--ac);font-size:14px}
 .dpre{min-width:0}
 .fi.tagi{width:170px;font-size:12px;font-weight:400;color:#6b4aa8;padding:4px 8px}
@@ -254,7 +254,11 @@ async function doExport(T,rows,wish,fn){
 function segWrap(items,mkEl){var box=mk("div","slots"),seg=mk("div","seg");box.appendChild(seg);
  items.forEach(function(s,i){var el=mkEl(s,i);if(s.sep){box.appendChild(el);seg=mk("div","seg");box.appendChild(seg)}else seg.appendChild(el)});
  Array.prototype.slice.call(box.querySelectorAll(".seg")).forEach(function(g){if(!g.children.length)g.remove()});return box}
-function markSeps(root){(root||document).querySelectorAll(".slot.sep").forEach(function(sp){var p=sp.previousElementSibling,n=sp.nextElementSibling;
+function markSeps(root){if(document.body.classList.contains("view-page")){/* 방문자용: 줄이 바뀌는 구분선은 자리를 차지하지 않게 하고 다음 묶음을 왼쪽부터 시작 */
+  var W=[].map.call((root||document).querySelectorAll(".slots"),function(b){return [b,b.clientWidth]});
+  W.forEach(function(o){var max=o[1],cur=0,sp=null;if(!max)return;[].forEach.call(o[0].children,function(e){if(e.classList.contains("sep")){sp=e;return}
+   var n=e.children.length,w=Math.min(max,n*98-10),ok=cur+34+w<=max;if(sp)sp.classList.toggle("eol",!ok);cur=sp&&ok?cur+34+w:w;sp=null});if(sp)sp.classList.add("eol")});return}
+ (root||document).querySelectorAll(".slot.sep").forEach(function(sp){var p=sp.previousElementSibling,n=sp.nextElementSibling;
  var a=p&&p.lastElementChild,b=n&&n.firstElementChild,eol=!a||!b||Math.abs(a.getBoundingClientRect().top-b.getBoundingClientRect().top)>4;sp.classList.toggle("eol",eol)})}
 
 var RNG={f:"",t:""};
