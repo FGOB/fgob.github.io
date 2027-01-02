@@ -205,7 +205,7 @@ details{margin-top:14px}summary{min-height:44px;display:flex;align-items:center;
 </section>
 <section id="p-calc" role="tabpanel" hidden><h2>계산기</h2><p class="s">서번트 선택 시 ATK, 보구 배율, NP 획득률, 타수 자동 입력. 패시브와 스킬 버프는 직접 입력</p>
 <div class="cg"><form id="fm" autocomplete="off">
-<fieldset><legend>서번트</legend><label for="sq">이름 검색</label><input id="sq" type="search" placeholder="예: 모르간" role="searchbox"><div id="sr" class="sr"></div><button type="button" class="go" id="own" style="margin-top:10px">직접 입력(목록에 없는 서번트)</button><div class="g" id="go2" style="margin-top:12px" hidden><label>클래스<select id="mc"></select></label><label>속성<select id="ma"><option value="0">천<option value="1">지<option value="2">인<option value="3">별<option value="4">짐승</select></label></div><p class="s" id="on" style="margin:8px 0 0" hidden>ATK, 기본 NP 획득률, 타수는 임시값. 실제 수치로 수정 필요</p>
+<fieldset><legend>서번트</legend><label for="sq">이름 검색</label><input id="sq" type="search" placeholder="예: 모르간" role="searchbox"><div id="sr" class="sr"></div><button type="button" class="go" id="own" style="margin-top:10px">직접 입력(목록에 없는 서번트)</button><div class="g" id="go2" style="margin-top:12px" hidden><label>클래스<select id="own-mc"></select></label><label>속성<select id="own-ma"><option value="0">천<option value="1">지<option value="2">인<option value="3">별<option value="4">짐승</select></label></div><p class="s" id="on" style="margin:8px 0 0" hidden>ATK, 기본 NP 획득률, 타수는 임시값. 실제 수치로 수정 필요</p>
 <div class="g" style="margin-top:12px"><label>서번트 ATK<input type="number" id="atk"></label><label>포우 ATK<input type="number" id="fou"></label><label>예장·카드 강화 ATK<input type="number" id="ce"></label></div></fieldset>
 <fieldset><legend>공격</legend><div id="kind" role="group" aria-label="공격 종류"></div>
 <div class="g" id="gn" style="margin-top:12px"><label>보구 종류<select id="td"></select></label><label>보구 강화<select id="up"><option value="1">강화 후<option value="0">강화 전</select></label><label>보구 레벨<select id="lv"><option>1<option>2<option>3<option>4<option>5</select></label><label>오버차지<select id="oc"><option value="0">100%<option value="1">200%<option value="2">300%<option value="3">400%<option value="4">500%</select></label><label>보구 배율(%)<input type="number" step="any" id="rate"></label><label class="ck"><input type="checkbox" id="spOn">보구 특공 적용</label><label>보구 특공 배율(%)<input type="number" step="any" id="special"></label></div><p class="s" id="nt" style="margin:8px 0 0"></p>
@@ -450,13 +450,13 @@ const tinit=()=>{$('sb').innerHTML=SB.map(([k,n])=>`<button type="button" data-s
 let sv,kind=4; // 0~3 카드, 4 보구
 const num=i=>{const v=parseFloat($(i).value);return isFinite(v)?v:0},set=(i,v)=>$(i).value=v;
 $('kind').innerHTML=[4,0,1,2,3].map(i=>`<button type="button" data-i="${i}">${i===4?'보구':CARD[i]}</button>`).join('');
-$('mc').innerHTML=CN.map((n,i)=>`<option value="${i}">${n}`).join('');$('ma').value='2';
+$('own-mc').innerHTML=CN.map((n,i)=>`<option value="${i}">${n}`).join('');$('own-ma').value='2';
 $('ec').innerHTML=CN.map((n,i)=>`<option value="${i}">${n}`).join('')+'<option value="x">비스트·기타(배율 직접 입력)';
 // 강화 전을 고르면 비고 뒤에 둔 이전 보구 수치로 바꿔 줌
 const T=()=>{const t=sv[10][+$('td').value||0];return t&&t[8]&&$('up').value==='0'?[...t.slice(0,3),...t[8]]:t};
 // 직접 입력: 카드와 범위별 표준 보구 배율 [카드,범위,1레벨,5레벨(강화 후)]. 강화 전은 [1레벨,5레벨]
 const lv=(a,b)=>[0,.5,.75,.875,1].map(x=>a+(b-a)*x),STD=[[2,'단일',800,1200,600,1000],[2,'전체',400,600,300,500],[1,'단일',1200,1800,900,1500],[1,'전체',600,900,450,750],[0,'단일',1600,2400,1200,2000],[0,'전체',800,1200,600,1000]].map(([c,a,x,y,z,w])=>['',c,a,lv(x,y),0,50,5,0,[lv(z,w),0,50,5,0]]);
-const own=()=>[0,'직접 입력',CK[$('mc').value],AK[$('ma').value],5,11000,100,[50,50,50,50],[4,3,3,5],300,STD];
+const own=()=>[0,'직접 입력',CK[$('own-mc').value],AK[$('own-ma').value],5,11000,100,[50,50,50,50],[4,3,3,5],300,STD];
 const fillTd=()=>{const b=sv[10][+$('td').value||0];$('up').disabled=!(b&&b[8]);if($('up').disabled)$('up').value='1';const t=T(),o=+$('oc').value,l=$('lv').value-1;if(t){const r=t[3];set('rate',Array.isArray(r[0])?r[o][l]:r[l]);const sp=Array.isArray(t[4])?t[4][o]:t[4];$('spOn').disabled=!sp;if(!sp)$('spOn').checked=false;set('special',$('spOn').checked?sp:100);
  const n=t[7];$('nt').textContent=!n?'':n[0]==='sum'?`대상 개수에 따라 특공 배율 증가: 1개당 +${n[1]}%${n[2]?`, 최대 ${n[2]}개`:''}. 자동 입력은 1개 기준`:n[0]==='hp'?`HP에 따라 보구 배율 증가: 최대 +${n[1]}%. 배율 칸에 직접 더하기`:'전용 포인트 단계에 따라 배율 증가. 보구 특공 배율 칸에 직접 입력'}
  else{set('rate',0);set('special',100);$('nt').textContent='공격 보구 없음'}};
@@ -481,9 +481,9 @@ const run=()=>{$('kind').querySelectorAll('button').forEach(b=>b.setAttribute('a
  if(same&&p.card===2)l.push('+',[fmt(p.atk*.2),'버스터 체인']);if(p.add)l.push('+',[fmt(p.add),'추가 대미지',1]);l.push('=',[fmt(dmg(p,1)),'대미지']);$('hx').innerHTML=box(l);save()};
 $('kind').onclick=e=>{const b=e.target.closest('button');if(!b)return;kind=+b.dataset.i;fillHit();run()};
 $('fm').onsubmit=e=>e.preventDefault();
-$('own').onclick=()=>{pick(own());$('mc').focus()};
+$('own').onclick=()=>{pick(own());$('own-mc').focus()};
 finder($('sq'),$('sr'),s=>pick(s));
-$('fm').addEventListener('input',e=>{const i=e.target.id;if(i==='sq')return;if(i==='mc'||i==='ma'){sv[2]=CK[$('mc').value];sv[3]=AK[$('ma').value];if(i==='mc')fillEn()}if(['td','up','lv','oc','spOn'].includes(i))fillTd();if(i==='td'||i==='up')fillHit();if(i==='ec')fillEn();run()});
+$('fm').addEventListener('input',e=>{const i=e.target.id;if(i==='sq')return;if(i==='own-mc'||i==='own-ma'){sv[2]=CK[$('own-mc').value];sv[3]=AK[$('own-ma').value];if(i==='own-mc')fillEn()}if(['td','up','lv','oc','spOn'].includes(i))fillTd();if(i==='td'||i==='up')fillHit();if(i==='ec')fillEn();run()});
 // 페이지가 새 버전으로 바뀌어도 입력 유지
 const IDS=[...$('fm').querySelectorAll('input,select')].map(e=>e.id).filter(i=>i!=='sq');
 const snap=()=>({bd:bsnap(),tm:tsnap(),tab,no:sv[0],sno,kind,v:IDS.map(i=>$(i).type==='checkbox'?$(i).checked:$(i).value)});
@@ -491,7 +491,7 @@ const save=()=>{if(ready)try{window.claude?.hot?.snapshot(snap)}catch{}};
 set('fou',1000);['ce','atkUp','defDn','cardUp','resDn','spRes','npUp','critUp','power','npGainUp','starUp','add'].forEach(i=>set(i,0));$('ec').value='0';$('oc').value='0';
 pick(D.s.find(s=>s[0]===2));stat(D.s.find(s=>s[0]===2));show('dmg');binit();tinit();ready=true;
 const viaHash=()=>{const k=location.hash.slice(1);if(TB.some(x=>x[0]===k))show(k);else if(k.startsWith('bond-')&&SB.some(x=>x[0]===k.slice(5))){show('bond');subShow(k.slice(5))}};viaHash();addEventListener('hashchange',viaHash);
-const start=d=>{try{if(!d?.v)return;const q=D.s.find(s=>s[0]===d.sno);if(q)stPick(q);const at=i=>d.v[IDS.indexOf(i)];if(!d.no){$('mc').value=at('mc');$('ma').value=at('ma')}const s=d.no?D.s.find(s=>s[0]===d.no):own();if(s)pick(s);kind=d.kind;d.v.forEach((x,i)=>{const e=$(IDS[i]);if(e)e.type==='checkbox'?e.checked=x:e.value=x});const r=$('rate').value,z=$('special').value;fillTd();set('rate',r);set('special',z);run();show(d.tab)}catch{}try{brest(d?.bd);trest(d?.tm)}catch{}};
+const start=d=>{try{if(!d?.v)return;const q=D.s.find(s=>s[0]===d.sno);if(q)stPick(q);const at=i=>d.v[IDS.indexOf(i)];if(!d.no){$('own-mc').value=at('own-mc');$('own-ma').value=at('own-ma')}const s=d.no?D.s.find(s=>s[0]===d.no):own();if(s)pick(s);kind=d.kind;d.v.forEach((x,i)=>{const e=$(IDS[i]);if(e)e.type==='checkbox'?e.checked=x:e.value=x});const r=$('rate').value,z=$('special').value;fillTd();set('rate',r);set('special',z);run();show(d.tab)}catch{}try{brest(d?.bd);trest(d?.tm)}catch{}};
 window.claude?.hot?.ready?.(start);
 }</script><script data-sametab>addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a||!/^http/.test(a.protocol)||a.hasAttribute("download"))return;if(a.origin===location.origin)a.removeAttribute("target");else{a.target="_blank";a.rel="noopener"}},true)</script>
 <script data-goatcounter="https://fgob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
